@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hidden Pixel</title>
+    <script>
+      var pathSegmentsToKeep = 1;
+      var locationRef = window.location;
+      var segments = locationRef.pathname.split('/');
+      var base = segments.slice(0, 1 + pathSegmentsToKeep).join('/');
+      var route = segments.slice(1 + pathSegmentsToKeep).join('/').replace(/&/g, '~and~');
+      locationRef.replace(
+        locationRef.protocol +
+          '//' +
+          locationRef.hostname +
+          (locationRef.port ? ':' + locationRef.port : '') +
+          base +
+          '/?/' +
+          route +
+          (locationRef.search ? '&' + locationRef.search.slice(1).replace(/&/g, '~and~') : '') +
+          locationRef.hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>
